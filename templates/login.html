@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Pendaftaran Uji KIR</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container login-container">
+        <h1>Sistem Pendaftaran Online UJI KIR</h1>
+        <p>Silakan login menggunakan 16 digit Nomor Induk Kependudukan (NIK) Anda.</p>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="post">
+            <div class="form-group">
+                <label for="nik">Masukkan NIK Anda</label>
+                <input type="text" id="nik" name="nik" required pattern="\d{16}" title="NIK harus terdiri dari 16 angka" maxlength="16">
+            </div>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</body>
+</html>

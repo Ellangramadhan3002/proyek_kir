@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Cari Data Kendaraan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <a href="{{ url_for('dashboard') }}" class="back-link">← Kembali ke Dashboard</a>
+        <h1>Cari Data Kendaraan</h1>
+        <p>Masukkan Nomor Rangka kendaraan Anda untuk memeriksa apakah data sudah ada di sistem.</p>
+        <form action="{{ url_for('cari') }}" method="post">
+            <div class="form-group">
+                <label for="no_rangka">Nomor Rangka</label>
+                <input type="text" id="no_rangka" name="no_rangka" required style="text-transform:uppercase">
+            </div>
+            <button type="submit">Cari Kendaraan</button>
+        </form>
+    </div>
+</body>
+</html>

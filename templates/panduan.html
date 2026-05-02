@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Buku Panduan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <a href="{{ url_for('dashboard') }}" class="back-link">← Kembali ke Dashboard</a>
+        <h1>📖 Buku Panduan Pengguna</h1>
+
+        <h2>Alur Pendaftaran</h2>
+        <ol>
+            <li><strong>Login:</strong> Masuk ke sistem menggunakan 16 digit NIK Anda.</li>
+            <li><strong>Pilih Menu:</strong> Di Dashboard, pilih menu yang sesuai kebutuhan.</li>
+        </ol>
+
+        <h3>A. Untuk Kendaraan yang Sudah Terdaftar (Cari & Edit Data)</h3>
+        <ol>
+            <li>Pilih menu "Cari & Edit Data".</li>
+            <li>Masukkan Nomor Rangka kendaraan, lalu klik "Cari".</li>
+            <li>Jika data ditemukan, formulir akan terisi data lama.</li>
+            <li>Perbarui data yang diperlukan (misal nama pemilik atau alamat baru).</li>
+            <li>Pilih tanggal baru untuk jadwal uji.</li>
+            <li>Klik "Update Data" untuk mendapatkan nomor antrian baru.</li>
+        </ol>
+
+        <h3>B. Untuk Kendaraan Baru (Mutasi Masuk)</h3>
+        <ol>
+            <li>Pilih menu "Mutasi Masuk / Daftar Baru".</li>
+            <li>Isi seluruh formulir dengan data yang valid dan lengkap.</li>
+            <li>Unggah berkas bukti (KTP & STNK) dalam satu file.</li>
+            <li>Klik "Daftar" untuk mendapatkan nomor antrian.</li>
+        </ol>
+        
+        <hr>
+        <h2>Link Tutorial Video</h2>
+        <p>Untuk tutorial lebih jelas, Anda bisa menyisipkan link video di sini.</p>
+        <a href="#" target="_blank">Tonton Video Tutorial di YouTube (Contoh)</a>
+    </div>
+</body>
+</html>

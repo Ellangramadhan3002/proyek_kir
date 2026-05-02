@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Data Kendaraan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <a href="{{ url_for('dashboard') }}" class="back-link">← Kembali ke Dashboard</a>
+        <h1>✏️ Edit Data & Ajukan Uji Kembali</h1>
+        <p>Data untuk No. Rangka <strong>{{ data[12] }}</strong> ditemukan. Perbarui data yang perlu dan pilih jadwal uji baru.</p>
+        
+        <form action="{{ url_for('edit_data', id=data[0]) }}" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="no_rangka" value="{{ data[12] }}">
+            <input type="hidden" name="nama_file_bukti_lama" value="{{ data[15] }}">
+
+            <h2>1. Jadwal Uji Baru</h2>
+            <div class="form-group">
+                <label for="hari_request">Pilih Hari Uji Baru</label>
+                <input type="date" id="hari_request" name="hari_request" required min="{{ min_date }}">
+            </div>
+
+            <h2>2. Data Pemilik</h2>
+            <div class="form-group"><label for="nama_pemilik">Nama Pemilik</label><input type="text" id="nama_pemilik" name="nama_pemilik" value="{{ data[4] }}" required></div>
+            <div class="form-group"><label for="alamat_pemilik">Alamat</label><textarea id="alamat_pemilik" name="alamat_pemilik" rows="3" required>{{ data[5] }}</textarea></div>
+            <div class="form-group"><label for="no_hp">Nomor HP</label><input type="tel" id="no_hp" name="no_hp" value="{{ data[6] }}" required></div>
+
+            <h2>3. Data Kendaraan</h2>
+            <div class="form-group"><label for="no_mesin">Nomor Mesin</label><input type="text" id="no_mesin" name="no_mesin" value="{{ data[13] }}" required></div>
+            <div class="form-group"><label for="no_kendaraan">Nomor Kendaraan</label><input type="text" id="no_kendaraan" name="no_kendaraan" value="{{ data[7] }}" required style="text-transform:uppercase"></div>
+            <div class="form-group"><label for="no_uji">Nomor Uji</label><input type="text" id="no_uji" name="no_uji" value="{{ data[8] }}" required></div>
+            <div class="form-group"><label for="merk_tipe">Merk / Tipe</label><input type="text" id="merk_tipe" name="merk_tipe" value="{{ data[9] }}" required></div>
+            <div class="form-group"><label for="jenis_kendaraan">Jenis Kendaraan</label><select id="jenis_kendaraan" name="jenis_kendaraan" required><option value="{{ data[10] }}" selected>{{ data[10] }}</option><option value="Mobil Penumpang">Mobil Penumpang</option><option value="Mobil Bus">Mobil Bus</option><option value="Mobil Barang">Mobil Barang</option></select></div>
+            <div class="form-group"><label for="tahun_buat">Tahun Pembuatan</label><input type="number" id="tahun_buat" name="tahun_buat" min="1900" max="2099" value="{{ data[11] }}" required></div>
+            <div class="form-group"><label for="bahan_bakar">Bahan Bakar</label><select id="bahan_bakar" name="bahan_bakar" required><option value="{{ data[14] }}" selected>{{ data[14] }}</option><option value="Bensin">Bensin</option><option value="Solar">Solar</option><option value="Gas">Gas</option></select></div>
+
+            <h2>4. Lampiran Bukti</h2>
+            <div class="form-group">
+                <label for="file_bukti">Unggah Berkas Baru (jika ada perubahan)</label>
+                <p>Berkas saat ini: <a href="/uploads/{{ data[15] }}" target="_blank">{{ data[15] }}</a><br><small>Biarkan kolom unggah di bawah ini kosong jika tidak ingin mengubah berkas.</small></p>
+                <input type="file" id="file_bukti" name="file_bukti" accept=".pdf,.png,.jpg,.jpeg">
+            </div>
+
+            <button type="submit">Update Data & Dapatkan Antrian Baru</button>
+        </form>
+    </div>
+</body>
+</html>

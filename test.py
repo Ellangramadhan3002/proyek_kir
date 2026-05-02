@@ -1,0 +1,1 @@
+print("Halo, tes ini berhasil dijalankan!")

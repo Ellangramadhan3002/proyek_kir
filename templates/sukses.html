@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Pendaftaran Berhasil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        @media print { body { font-family: 'Courier New', monospace; } .container { box-shadow: none; border: none; } .no-print { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✅ Pendaftaran Berhasil!</h1>
+        <p class="no-print">Simpan atau cetak bukti pendaftaran ini untuk ditunjukkan kepada petugas.</p>
+        
+        <div class="receipt">
+            <h3>TANDA BUKTI PRA-PENDAFTARAN UJI KIR</h3>
+            <p>----------------------------------------</p>
+            <p><strong>Status:</strong> Menunggu Verifikasi Petugas</p>
+            <p><strong>Tanggal Daftar:</strong> {{ data[1] }}</p>
+            <p><strong>Jadwal Uji:</strong> {{ data[2] }}</p>
+            <p><strong>NOMOR ANTRIAN:</strong> <span class="antrian">{{ data[3] }}</span></p>
+            <p>----------------------------------------</p>
+            <p><strong>Nama Pemilik:</strong> {{ data[4] }}</p>
+            <p><strong>No. Kendaraan:</strong> {{ data[7] }}</p>
+            <p><strong>Merk/Tipe:</strong> {{ data[9] }}</p>
+            <p><strong>No. Rangka:</strong> {{ data[12] }}</p>
+            <p>----------------------------------------</p>
+        </div>
+
+        <button class="no-print" onclick="window.print()">Cetak Bukti Pendaftaran</button>
+        <a href="{{ url_for('dashboard') }}" class="no-print">Kembali ke Dashboard</a>
+    </div>
+</body>
+</html>

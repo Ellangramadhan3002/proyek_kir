@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Pendaftaran Uji KIR</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Menu Utama</h1>
+            <a href="{{ url_for('logout') }}" class="logout-button">Logout</a>
+        </div>
+        <p>Anda login sebagai NIK: <strong>{{ session.nik }}</strong>. Silakan pilih menu di bawah ini.</p>
+        
+        <div class="menu-grid">
+            <a href="{{ url_for('cari') }}" class="menu-item">
+                <h2>🔍 Cari & Edit Data</h2>
+                <p>Untuk kendaraan yang sudah pernah terdaftar. Cari berdasarkan No. Rangka untuk edit data dan dapatkan antrian baru.</p>
+            </a>
+            <a href="{{ url_for('registrasi') }}" class="menu-item">
+                <h2>➕ Mutasi Masuk / Daftar Baru</h2>
+                <p>Untuk kendaraan yang sama sekali belum pernah terdaftar di sistem ini.</p>
+            </a>
+            <a href="{{ url_for('panduan') }}" class="menu-item">
+                <h2>📖 Buku Panduan & Tutorial</h2>
+                <p>Lihat panduan lengkap alur pendaftaran online.</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

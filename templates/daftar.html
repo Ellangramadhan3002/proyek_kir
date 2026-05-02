@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Pendaftar Uji KIR</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style> table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; } th, td { border: 1px solid #ddd; padding: 8px; text-align: left; } th { background-color: #f2f2f2; } tr:nth-child(even) { background-color: #f9f9f9; } </style>
+</head>
+<body>
+    <div class="container" style="max-width: 95%;">
+        <h1>Daftar Seluruh Pendaftar Uji KIR</h1>
+        <p>Data ini juga tersimpan di file <strong>data_pendaftaran.xlsx</strong>.</p>
+        <table>
+            <thead>
+                <tr><th>Jadwal Uji</th><th>Antrian</th><th>No. Kendaraan</th><th>No. Rangka</th><th>Nama Pemilik</th><th>NIK</th><th>Jenis</th><th>Tgl Daftar</th><th>Berkas</th></tr>
+            </thead>
+            <tbody>
+                {% for row in data %}
+                <tr>
+                    <td>{{ row[2] }}</td><td>{{ row[3] }}</td><td>{{ row[7] }}</td><td>{{ row[12] }}</td><td>{{ row[4] }}</td><td>{{ row[16] }}</td><td>{{ row[10] }}</td><td>{{ row[1] }}</td>
+                    <td><a href="/uploads/{{ row[15] }}" target="_blank">Lihat</a></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="9">Belum ada data pendaftar.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
